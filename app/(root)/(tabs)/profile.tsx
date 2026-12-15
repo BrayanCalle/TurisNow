@@ -1,0 +1,88 @@
+import { Image, ScrollView, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import InputField from "@/components/InputField";
+import { useAuthStore } from "@/store";
+
+const Profile = () => {
+  const { userInfo } = useAuthStore();
+  console.log(userInfo)
+
+  return (
+    <SafeAreaView className="flex-1 bg-white">
+      <ScrollView
+        className="px-5"
+        contentContainerStyle={{ paddingBottom: 120 }}
+      >
+        <Text className="text-2xl font-JakartaBold my-5 text-primary-500">Mi perfil</Text>
+
+        <View className="flex items-center justify-center my-5">
+          <Image
+            source={{
+              uri: userInfo?.foto,
+            }}
+            style={{ width: 110, height: 110, borderRadius: 110 / 2 }}
+            className="rounded-full h-[110px] w-[110px] border-[3px] border-white shadow-sm shadow-neutral-300"
+          />
+        </View>
+
+        <View className="flex flex-col items-start justify-center bg-white rounded-lg shadow-sm shadow-neutral-300 px-5 py-3">
+          <View className="flex flex-col items-start justify-start w-full">
+            <InputField
+              label="Nombre"
+              placeholder={userInfo?.nombres || "No especificado"}
+              value={userInfo?.nombres || ""}
+              labelStyle="text-primary-500"
+              containerStyle="w-full"
+              inputStyle="p-3.5 text-primary-500"
+              editable={false}
+            />
+
+            <InputField
+              label="Apellido"
+              placeholder={userInfo?.apellidos || "No especificado"}
+              value={userInfo?.apellidos || ""}
+              labelStyle="text-primary-500"
+              containerStyle="w-full"
+              inputStyle="p-3.5 text-primary-500"
+              editable={false}
+            />
+
+            {/* Cédula añadida como no editable */}
+            <InputField
+              label="Cédula"
+              placeholder={userInfo?.cedula || "No especificado"}
+              value={userInfo?.cedula || ""}
+              labelStyle="text-primary-500"
+              containerStyle="w-full"
+              inputStyle="p-3.5 text-primary-500"
+              editable={false}
+            />
+
+            <InputField
+              label="Email"
+              placeholder={userInfo?.correo || userInfo?.email || "No especificado"}
+              value={userInfo?.correo || userInfo?.email || ""}
+              labelStyle="text-primary-500"
+              containerStyle="w-full"
+              inputStyle="p-3.5 text-primary-500"
+              editable={false}
+            />
+
+            <InputField
+              label="Número de teléfono"
+              placeholder={userInfo?.telefono || "No especificado"}
+              value={userInfo?.telefono || ""}
+              labelStyle="text-primary-500"
+              containerStyle="w-full"
+              inputStyle="p-3.5 text-primary-500"
+              editable={false}
+            />
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default Profile;
